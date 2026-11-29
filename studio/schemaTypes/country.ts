@@ -20,22 +20,22 @@ export const country = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-        name: 'countryImage',
-        title: 'Country Image',
-        type: 'image',
-        description: 'An image representing the shape of the country.',
-        options: {
-          hotspot: true,
-        },
+      name: 'countryImage',
+      title: 'Country Image',
+      type: 'image',
+      description: 'An image representing the shape of the country.',
+      options: {
+        hotspot: true,
+      },
     }),
     defineField({
-        name: 'flagImage',
-        title: 'Flag Image',
-        type: 'image',
-        description: 'An image of the country flag.',
-        options: {
-          hotspot: true,
-        },
+      name: 'flagImage',
+      title: 'Flag Image',
+      type: 'image',
+      description: 'An image of the country flag.',
+      options: {
+        hotspot: true,
+      },
     }),
 
     defineField({
@@ -103,10 +103,25 @@ export const country = defineType({
       name: 'population',
       title: 'Population',
       type: 'number',
-      description: 'Most recent population figure used by World Wise.',
-      validation: (Rule) => Rule.integer().min(0),
+      description: 'Estimated total population of the country.',
+      validation: (Rule) => Rule.required().integer().positive(),
     }),
 
+    defineField({
+      name: 'populationYear',
+      title: 'Population Year',
+      type: 'number',
+      description: 'The reference year for the population estimate.',
+      validation: (Rule) => Rule.integer().min(1900),
+    }),
+
+    defineField({
+      name: 'populationSource',
+      title: 'Population Source',
+      type: 'string',
+      description: 'The source of the population data.',
+    }),
+    
     // ─────────────────────────────────────────────
     // GOVERNMENT & POLITICS
     // ─────────────────────────────────────────────
@@ -214,7 +229,6 @@ export const country = defineType({
         },
       ],
     }),
-
   ],
   preview: {
     select: {

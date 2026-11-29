@@ -14,6 +14,7 @@ type Country = {
   continent: string | null;
   region: string | null;
   capital: string | null;
+  population: number | null;
   countryImageUrl: string | null;
   flagUrl: string | null;
   currency: {
@@ -37,6 +38,7 @@ export default async function CountryPage({
       name,
       "slug": slug.current,
       continent,
+      population,
       region,
       capital,
       "countryImageUrl": countryImage.asset->url,
@@ -44,7 +46,7 @@ export default async function CountryPage({
       currency { code, name, symbol },
       officialLanguages
     }`,
-    { slug }
+    { slug },
   );
 
   if (!country) {
@@ -52,7 +54,7 @@ export default async function CountryPage({
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-6 py-16 text-white capitalize">
+    <main className="min-h-screen bg-slate-950 px-6 py-16 text-white">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/countries"
@@ -61,9 +63,7 @@ export default async function CountryPage({
           ← Back to Countries
         </Link>
 
-        <h1 className="mb-6 text-5xl font-bold">
-          {country.name}
-        </h1>
+        <h1 className="mb-6 text-5xl font-bold">{country.name}</h1>
 
         <div className="flex flex-wrap items-center gap-6">
           {country.countryImageUrl && (
@@ -87,7 +87,7 @@ export default async function CountryPage({
           )}
         </div>
 
-        <dl className="mt-10 grid gap-x-8 gap-y-5 border-t border-slate-700 pt-8 sm:grid-cols-2">
+        <dl className="mt-10 grid gap-x-8 gap-y-5 border-t border-slate-700 pt-8 sm:grid-cols-2 capitalize">
           <div>
             <dt className="text-sm text-slate-400">Capital</dt>
             <dd className="mt-1 text-lg">{country.capital ?? "—"}</dd>
@@ -95,6 +95,12 @@ export default async function CountryPage({
           <div>
             <dt className="text-sm text-slate-400">Continent</dt>
             <dd className="mt-1 text-lg">{country.continent ?? "—"}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-slate-400">Population</dt>
+            <dd className="mt-1 text-lg">
+              {country.population?.toLocaleString("en-US") ?? "—"}
+            </dd>
           </div>
           <div>
             <dt className="text-sm text-slate-400">Region</dt>
